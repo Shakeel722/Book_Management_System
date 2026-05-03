@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* Brand colors (used minimally) */
+        .text-brand {
+            color: #454040;
+        }
+
+        .btn-primary {
+            background-color: #454040;
+            border-color: #454040;
+        }
+
+        .btn-primary:hover {
+            background-color: #605B51;
+            border-color: #605B51;
+        }
+
+        .form-control:focus {
+            border-color: #E6F082;
+            box-shadow: 0 0 0 0.1rem rgba(230, 240, 130, 0.4);
+        }
+
+        .link-muted {
+            color: #605B51;
+            text-decoration: none;
+        }
+
+        .link-muted:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+
+    <div class="card shadow-sm border-0" style="width: 360px;">
+        
+        <div class="card-body p-4">
+
+            <!-- Title -->
+            <h4 class="text-center text-brand mb-4">Login</h4>
+
+            <!-- Form -->
+           <form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label class="form-label">Username</label>
+        {{ form.username }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Password</label>
+        {{ form.password }}
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100 mt-2">
+        Login
+    </button>
+</form>
+
+            <!-- Footer -->
+            <div class="text-center mt-4">
+                <small class="text-muted">
+                    Don't have an account?
+                    <a href="/register/" class="link-muted">Register</a>
+                </small>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>All Books</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f5f5;
+        }
+
+        .header h2 {
+            color: #454040;
+            font-weight: 600;
+        }
+
+        .header p {
+            color: #605B51;
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+            background-color: #ffffff;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background-color: #454040;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #605B51;
+        }
+
+        .btn-outline-dark {
+            border-color: #454040;
+            color: #454040;
+        }
+
+        .btn-outline-dark:hover {
+            background-color: #454040;
+            color: white;
+        }
+
+        .btn-warning {
+            background-color: #D8D365;
+            border: none;
+            color: #454040;
+        }
+
+        .btn-warning:hover {
+            background-color: #E6F082;
+        }
+
+        .badge-owner {
+            background-color: #605B51;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            border: 1px solid #605B51;
+        }
+
+        .search-box button {
+            background-color: #454040;
+            color: white;
+            border: none;
+        }
+
+        .search-box button:hover {
+            background-color: #605B51;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container py-4">
+
+    <!-- Header -->
+    <div class="header text-center mb-4">
+        <h2>Library Collection</h2>
+        <p>Explore all available books</p>
+    </div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <a href="/" class="btn btn-outline-dark">Home</a>
+
+        <div>
+            <a href="/my-books/" class="btn btn-outline-dark me-2">My Books</a>
+            <a href="/add-book/" class="btn btn-primary">+ Add Book</a>
+        </div>
+    </div>
+
+
+    <!-- Books -->
+    <div class="row">
+
+        {% for book in books %}
+        <div class="col-md-4 mb-4">
+            <div class="card p-3 shadow-sm h-100">
+
+                <h5 class="fw-bold" style="color:#454040;">{{ book.title }}</h5>
+
+                <p class="mb-1"><strong>Author:</strong> {{ book.author }}</p>
+
+                <p class="text-muted">
+                    {{ book.description|truncatewords:20 }}
+                </p>
+
+                <span class="badge badge-owner text-white mb-2">
+                     {{ book.owner.username }}
+                </span>
+
+                {% if user == book.owner %}
+                <div class="mt-2">
+                    <a href="/edit-book/{{ book.id }}/" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="/delete-book/{{ book.id }}/" class="btn btn-sm btn-danger">Delete</a>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+        {% empty %}
+        <div class="text-center mt-5">
+            <h4 style="color:#454040;">No books found</h4>
+            <a href="/add-book/" class="btn btn-primary mt-2">Add Book</a>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
